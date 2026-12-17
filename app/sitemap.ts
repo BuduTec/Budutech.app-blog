@@ -2,22 +2,20 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { getAllPosts, getCategories } from '@/lib/posts';
-import { getServiceSlugs } from '@/lib/services';
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base: MetadataRoute.Sitemap = [
-    { url: SITE.mainUrl, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/services`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/blog`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/blog/articles`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/blog/categories`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/blog/search`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/about`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/contact`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/privacy`, lastModified: new Date() },
-    { url: `${SITE.mainUrl}/terms`, lastModified: new Date() }
+  const posts = getAllPosts();
+  const latest = posts.reduce((max, p) => (p.updated > max ? p.updated : max), posts[0]?.updated ?? '2026-08-06');
+  return [
+    { url: `${SITE.blogUrl}/`, lastModified: new Date(latest) },
+    { url: `${SITE.blogUrl}/blog/articles`, lastModified: new Date(latest) },
+    { url: `${SITE.blogUrl}/blog/categories`, lastModified: new Date(latest) },
+    ...getCategories().map((category) => ({
+      url: `${SITE.blogUrl}/blog/categories/${category.toLowerCase().replace(/\s+/g, '-')}`,
+      lastModified: new Date(latest),
+    })),
+    ...posts.map((post) => ({
+      url: `${SITE.blogUrl}/blog/articles/${post.slug}`,
+      lastModified: new Date(post.updated),
+    })),
   ];
-  const services = getServiceSlugs().map(s => ({ url: `${SITE.mainUrl}/services/${s.slug}`, lastModified: new Date() }));
-  const posts = getAllPosts().map(post => ({ url: `${SITE.blogUrl}/blog/articles/${post.slug}`, lastModified: new Date(post.updated) }));
-  const categories = getCategories().map(category => ({ url: `${SITE.blogUrl}/blog/categories/${category.toLowerCase().replace(/\s+/g,'-')}`, lastModified: new Date() }));
-  return [...base, ...services, ...posts, ...categories];
 }

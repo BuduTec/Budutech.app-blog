@@ -26,28 +26,54 @@ export type Post = PostMeta & {
   content: string;
 };
 
+function readingTimeFor(content: string): string {
+  const words = content.replace(/[#>*`_\[\]()!-]/g, ' ').split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
+function toMeta(data: Record<string, unknown>, content: string, file: string): PostMeta {
+  const required = ['title','slug','category','excerpt','date','author','seoTitle','seoDescription'] as const;
+  for (const key of required) {
+    if (!data[key]) throw new Error(`Missing frontmatter "${key}" in ${file}`);
+  }
+  return {
+    title: String(data.title),
+    slug: String(data.slug),
+    category: String(data.category),
+    excerpt: String(data.excerpt),
+    date: String(data.date),
+    updated: String(data.updated || data.date),
+    author: String(data.author),
+    readingTime: readingTimeFor(content),
+    featured: Boolean(data.featured),
+    seoTitle: String(data.seoTitle),
+    seoDescription: String(data.seoDescription),
+  };
+}
+
+export function extractFaqs(markdown: string): { q: string; a: string }[] {
+  const lines = markdown.split('\n');
+  const faqs: { q: string; a: string }[] = [];
+  let inFaq = false; let q = ''; let a: string[] = [];
+  const flush = () => { if (q && a.join(' ').trim()) faqs.push({ q, a: a.join(' ').trim() }); q=''; a=[]; };
+  for (const line of lines) {
+    if (/^##\s+FAQ/i.test(line)) { inFaq = true; continue; }
+    if (inFaq && /^##\s+/.test(line)) { flush(); inFaq = false; continue; }
+    if (!inFaq) continue;
+    if (/^###\s+/.test(line)) { flush(); q = line.replace(/^###\s+/, '').trim(); continue; }
+    if (q && line.trim()) a.push(line.trim().replace(/^[-*]\s+/, ''));
+  }
+  flush();
+  return faqs;
+}
+
 export function getAllPosts(): PostMeta[] {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith('.mdx'))
     .map((file) => {
-      const { data } = matter(
-        fs.readFileSync(path.join(dir, file), 'utf8')
-      );
-
-      return {
-        title: data.title,
-        slug: data.slug,
-        category: data.category,
-        excerpt: data.excerpt,
-        date: data.date,
-        updated: data.updated,
-        author: data.author,
-        readingTime: data.readingTime,
-        featured: Boolean(data.featured),
-        seoTitle: data.seoTitle,
-        seoDescription: data.seoDescription,
-      } as PostMeta;
+      const { data, content } = matter(fs.readFileSync(path.join(dir, file), 'utf8'));
+      return toMeta(data, content, file);
     })
     .sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -69,24 +95,9 @@ export function getPostsByCategory(category: string) {
 }
 
 export function getPostBySlug(slug: string): Post {
-  const { data, content } = matter(
-    fs.readFileSync(path.join(dir, `${slug}.mdx`), 'utf8')
-  );
+  const { data, content } = matter(fs.readFileSync(path.join(dir, `${slug}.mdx`), 'utf8'));
 
-  return {
-    title: data.title,
-    slug: data.slug,
-    category: data.category,
-    excerpt: data.excerpt,
-    date: data.date,
-    updated: data.updated,
-    author: data.author,
-    readingTime: data.readingTime,
-    featured: Boolean(data.featured),
-    seoTitle: data.seoTitle,
-    seoDescription: data.seoDescription,
-    content,
-  };
+  return { ...toMeta(data, content, `${slug}.mdx`), content };
 }
 
 export async function markdownToHtml(markdown: string) {
@@ -112,31 +123,6 @@ export function extractHeadings(markdown: string) {
       };
     });
 }
-// Add this to the bottom of lib/posts.ts
 export function getSearchIndex(): PostMeta[] {
-  // Returns exactly what getAllPosts() does, but strips out the 'content' field
-  // This prevents sending megabytes of text to the client browser on the search page.
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.mdx') || f.endsWith('.md'))
-    .map((file) => {
-      const { data } = matter(
-        fs.readFileSync(path.join(dir, file), 'utf8')
-      );
-
-      return {
-        title: data.title,
-        slug: slugify(data.title),
-        category: data.category,
-        excerpt: data.excerpt,
-        date: data.date,
-        updated: data.updated || data.date,
-        author: data.author,
-        readingTime: data.readingTime || '5 min read',
-        featured: data.featured || false,
-        seoTitle: data.seoTitle || data.title,
-        seoDescription: data.seoDescription || data.excerpt,
-      } as PostMeta;
-    })
-    .sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
+  return getAllPosts();
 }

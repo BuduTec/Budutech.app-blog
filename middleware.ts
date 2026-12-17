@@ -1,29 +1,26 @@
-// middleware.ts
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(req: NextRequest) {
-  const url = req.nextUrl;
-  
-  // Get hostname of request (e.g., 'blog.budutech.app' or 'localhost:3000')
-  const hostname = req.headers.get('host') || '';
+const PASSTHROUGH = ['/llms.txt','/rss.xml','/og-image.png','/og-image.svg','/favicon.ico','/icon.png','/manifest.webmanifest','/sitemap.xml','/robots.txt'];
 
-  // Only rewrite if it's the specific blog subdomain
+export function middleware(req: NextRequest) {
+  const url = req.nextUrl.clone();
+  const hostname = req.headers.get('host') || '';
   if (hostname.includes('blog.budutech.app')) {
-    // Prevent rewriting if the path already starts with /blog
-    // to avoid infinite loops or doubling up (/blog/blog/...)
+    if (PASSTHROUGH.includes(url.pathname)) return NextResponse.next();
+    // Canonical blog home is / on the subdomain; avoid duplicate /blog
+    if (url.pathname === '/blog' || url.pathname === '/blog/') {
+      url.pathname = '/';
+      return NextResponse.redirect(url, 301);
+    }
     if (!url.pathname.startsWith('/blog')) {
       url.pathname = `/blog${url.pathname}`;
       return NextResponse.rewrite(url);
     }
   }
-
   return NextResponse.next();
 }
 
-// Ensure the middleware only runs on relevant paths, avoiding static assets
 export const config = {
-  matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)',
-  ],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|icon.png|og-image.png|og-image.svg|llms.txt|rss.xml|manifest.webmanifest|sitemap.xml|robots.txt).*)'],
 };
