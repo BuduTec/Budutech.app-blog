@@ -33,8 +33,9 @@ export const websiteSchema = {
 
 export const authorSchema = {
   '@type': 'Person',
+  '@id': `${SITE.blogUrl}/blog/author/elu-buduka-emmanuel#person`,
   name: SITE.founder,
-  url: `${SITE.mainUrl}/about`,
+  url: `${SITE.blogUrl}/blog/author/elu-buduka-emmanuel`,
   jobTitle: 'Founder',
   worksFor: { '@id': `${SITE.mainUrl}/#organization` },
   sameAs: ['https://www.linkedin.com/in/elubudukaemmanuel'],
