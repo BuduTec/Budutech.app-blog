@@ -4,16 +4,30 @@ import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { SITE } from '@/lib/site';
+import { JsonLd, organizationSchema, websiteSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.mainUrl),
+  metadataBase: new URL(SITE.blogUrl),
   title: { default: 'BuduTech Knowledge Hub', template: '%s | BuduTech Knowledge Hub' },
-  description: 'A business registration, compliance, and growth knowledge hub for Nigerian entrepreneurs and beyond.',
-  openGraph: { title: 'BuduTech Knowledge Hub', description: 'Business registration, compliance, AI, growth and practical guides.', url: SITE.mainUrl, siteName: SITE.brand, type: 'website', images: [`${SITE.mainUrl}/og-image.svg`] },
-  twitter: { card: 'summary_large_image' },
-  robots: { index: true, follow: true }
+  description: 'Guides on CAC registration in Nigeria, UK company registration, US LLC registration, compliance and business growth from BuduTech Services Limited.',
+  alternates: {
+    canonical: `${SITE.blogUrl}/`,
+    types: { 'application/rss+xml': `${SITE.blogUrl}/rss.xml` },
+  },
+  icons: { icon: '/favicon.ico', shortcut: '/favicon.ico', apple: '/icon.png' },
+  openGraph: { title: 'BuduTech Knowledge Hub', description: 'CAC registration, UK and US company formation, compliance and business growth guides.', url: `${SITE.blogUrl}/`, siteName: SITE.brand, type: 'website', images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: 'BuduTech Knowledge Hub' }] },
+  twitter: { card: 'summary_large_image', title: 'BuduTech Knowledge Hub', description: 'CAC registration, UK and US company formation, compliance and business growth guides.', images: [SITE.ogImage] },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en"><body><Header /><main>{children}</main><Footer /></body></html>);
+  return (
+    <html lang="en-NG">
+      <body>
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
+        <Header /><main>{children}</main><Footer />
+      </body>
+    </html>
+  );
 }
