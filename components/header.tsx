@@ -8,11 +8,9 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="container-page flex h-20 items-center justify-between gap-4">
         <a href={`${SITE.blogUrl}/`} className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-budutech-700 text-base font-black text-white shadow-glow">B</div>
-          <div className="leading-tight">
-            <div className="text-sm font-black uppercase tracking-[0.16em] text-slate-950">BUDUTECH</div>
-            <div className="text-xs text-slate-500">Knowledge Hub</div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${SITE.mainUrl}/brand/budutech-logo-lockup-navy-480.png`} alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="h-11 w-auto max-w-[190px] object-contain sm:max-w-[220px]" />
+          <span className="hidden text-xs font-semibold text-slate-500 xl:block">Knowledge Hub</span>
         </a>
         <nav className="hidden items-center gap-1 md:flex">
           <a href={`${SITE.mainUrl}/services`} className="btn-ghost">Services</a>

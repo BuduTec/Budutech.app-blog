@@ -6,12 +6,12 @@ import { JsonLd, authorSchema, breadcrumbSchema } from '@/lib/schema';
 const url = `${SITE.blogUrl}/blog/author/elu-buduka-emmanuel`;
 
 export const metadata: Metadata = {
-  title: 'Elu Buduka Emmanuel — Author',
+  title: 'Elu Buduka Emmanuel, Author',
   description:
     'Elu Buduka Emmanuel is the founder of BuduTech Services Limited (RC 9626592), Port Harcourt, Nigeria. He writes the BuduTech Knowledge Hub guides on CAC, UK and US company registration.',
   alternates: { canonical: url },
   openGraph: {
-    title: 'Elu Buduka Emmanuel — Author | BuduTech Knowledge Hub',
+    title: 'Elu Buduka Emmanuel, Author | BuduTech Knowledge Hub',
     description:
       'Founder of BuduTech Services Limited. Author of the BuduTech guides on business registration and compliance.',
     url,

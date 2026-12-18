@@ -7,7 +7,7 @@ export const organizationSchema = {
   '@id': `${SITE.mainUrl}/#organization`,
   name: SITE.brand,
   url: SITE.mainUrl,
-  logo: SITE.ogImage,
+  logo: `${SITE.mainUrl}/brand/budutech-icon-512.png`,
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   identifier: SITE.rcNumber,
