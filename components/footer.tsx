@@ -8,7 +8,8 @@ export function Footer() {
       <div className="container-page py-12">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="text-sm font-black uppercase tracking-[0.16em] text-budutech-700">{SITE.brand}</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${SITE.mainUrl}/brand/budutech-logo-lockup-navy-480.png`} alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="h-12 w-auto max-w-[240px] object-contain" />
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">A knowledge platform for business registration, compliance, entrepreneurship, AI and practical business growth guidance.</p>
           </div>
           <div><h3 className="text-sm font-bold text-slate-950">Explore</h3><div className="mt-4 grid gap-2 text-sm text-slate-600"><a href={`${SITE.mainUrl}/services`}>Services</a><a href={`${SITE.blogUrl}/`}>Blog</a><Link href="/blog/categories">Categories</Link><Link href="/blog/search">Search</Link></div></div>
