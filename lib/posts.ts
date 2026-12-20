@@ -20,6 +20,8 @@ export type PostMeta = {
   featured?: boolean;
   seoTitle: string;
   seoDescription: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 export type Post = PostMeta & {
@@ -48,6 +50,8 @@ function toMeta(data: Record<string, unknown>, content: string, file: string): P
     featured: Boolean(data.featured),
     seoTitle: String(data.seoTitle),
     seoDescription: String(data.seoDescription),
+    image: data.image ? String(data.image) : undefined,
+    imageAlt: data.imageAlt ? String(data.imageAlt) : undefined,
   };
 }
 

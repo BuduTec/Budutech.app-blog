@@ -24,6 +24,7 @@ body { color:var(--ink); background: radial-gradient(circle at top right, rgba(1
 .prose-like h3 { @apply mt-8 text-xl font-bold text-slate-950; }
 .prose-like p { @apply my-4; }
 .prose-like ul { @apply my-4 list-disc pl-6; }
+.prose-like img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:16px; margin:1.25rem 0; }
 .prose-like a { @apply text-budutech-700 underline underline-offset-4; }
 .table-of-contents a { @apply block rounded-lg px-2 py-1 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-slate-950; }
 
