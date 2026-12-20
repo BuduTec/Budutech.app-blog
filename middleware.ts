@@ -7,7 +7,7 @@ export function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const hostname = req.headers.get('host') || '';
   if (hostname.includes('blog.budutech.app')) {
-    if (PASSTHROUGH.includes(url.pathname)) return NextResponse.next();
+    if (PASSTHROUGH.includes(url.pathname) || url.pathname.startsWith('/images/') || url.pathname.startsWith('/downloads/')) return NextResponse.next();
     // Canonical blog home is / on the subdomain; avoid duplicate /blog
     if (url.pathname === '/blog' || url.pathname === '/blog/') {
       url.pathname = '/';
