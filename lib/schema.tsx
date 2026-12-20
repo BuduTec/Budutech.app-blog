@@ -51,7 +51,7 @@ export function blogPostingSchema(post: PostMeta) {
     description: post.seoDescription,
     url,
     mainEntityOfPage: url,
-    image: SITE.ogImage,
+    image: post.image ? `${SITE.blogUrl}${post.image}` : SITE.ogImage,
     datePublished: post.date,
     dateModified: post.updated,
     author: authorSchema,
