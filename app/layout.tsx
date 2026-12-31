@@ -6,6 +6,7 @@ import { Footer } from '@/components/footer';
 import { SITE } from '@/lib/site';
 import { JsonLd, organizationSchema, websiteSchema } from '@/lib/schema';
 import { Analytics } from '@/components/analytics';
+import Motion from "@/components/Motion";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.blogUrl),
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG">
-      <body>
+      <body><Motion />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
         <Analytics />
